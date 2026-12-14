@@ -4,11 +4,9 @@
 
 Delivery planning and route optimization platform for perishable goods.
 
-SynapLogix is being developed for IA DELIVERY SL, a manufacturer of short-shelf-life food products based in Mataró (Barcelona). The company currently outsources its deliveries and wants to bring them in-house with the smallest possible fleet of its own trucks. SynapLogix calculates the minimum number of trucks needed to serve every order across mainland Spain (Portugal and Andorra are out of scope), and guarantees that each order arrives before its most perishable product expires.
+SynapLogix is being developed for IA DELIVERY SL, a manufacturer of short-shelf-life food products based in Mataró (Barcelona). The company currently outsources its deliveries and wants to bring them in-house with the smallest possible fleet of its own trucks. SynapLogix calculates the minimum number of trucks needed to serve every order across mainland Spain, and guarantees that each order arrives before its most perishable product expires.
 
-**Delivery area: all of mainland Spain.** Andorra and Portugal are not served.
-
-> **Scope change.** The project brief includes deliveries to Portugal and Andorra. The team has decided not to deliver there, so the 18 destinations in Portugal and the one in Andorra (formerly D048-D066) were removed from `data/destinations.csv`. Every result below uses the 47 destinations in mainland Spain.
+**Delivery area: all of mainland Spain.** The destination catalogue (`data/destinations.csv`) holds the 47 provincial capitals of mainland Spain, and every result below uses them. The delivery area is a team decision (DEC-01 in [docs/decisions.md](docs/decisions.md)).
 
 ## The problem
 

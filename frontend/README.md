@@ -2,7 +2,7 @@
 
 Web interface of SynapLogix, built with React, TypeScript and Vite. It covers the seven screens of section 5.5 of the project report (Home, Data, Fleet, Optimization, Results, Map and Compare), shows the routes on a Leaflet map over an OpenFreeMap vector base map and animates them with a truck simulator.
 
-**Delivery area: all of mainland Spain.** Andorra and Portugal are not served: the destination catalogue has the 47 destinations in mainland Spain, the scenario generator only uses them, and imported orders for any other destination are rejected as unknown.
+**Delivery area: all of mainland Spain.** The destination catalogue has the 47 destinations in mainland Spain, the scenario generator only uses them, and imported orders for any other destination are rejected as unknown.
 
 The interface is available in **Spanish (default)** and **English**, in **dark mode (default)** and light mode, with the SynapLogix identity: an Apple-style layout on frosted glass, built only from the four corporate colours (see [Visual style](#visual-style)).
 

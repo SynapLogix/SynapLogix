@@ -2,7 +2,7 @@
 
 This folder holds the project documentation: requirements, decisions, the mapping of the class database and the architecture and data model diagrams. The P1 project report and its user manual are kept outside the repository.
 
-**Delivery area: all of mainland Spain.** Andorra and Portugal are not served. The P1 brief included them; that change is explained in the main [README](../README.md), and the documentation in this folder and the report follow the new scope.
+**Delivery area: all of mainland Spain**, a team decision (DEC-01 in [decisions.md](decisions.md)). The documentation in this folder and the report use this scope.
 
 The frontend documentation, including the API contract the backend has to implement, is in [frontend/README.md](../frontend/README.md).
 
