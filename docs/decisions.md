@@ -25,6 +25,7 @@ that a requirement has been confirmed.
 | DEC-11 | Clock of the application | All times are Mataró local times (Europe/Madrid, CET/CEST), and plans are made from the current time. | Confirmed |
 | DEC-12 | Costs | The cost of a run is the diesel its trucks burn at the price in Mataró; sales and profit come from the orders served. | Confirmed |
 | DEC-13 | Distances | Runs use Haversine × 1.25 by default; OSRM road distances are optional and every run records its provider. | Confirmed |
+| DEC-14 | Planning from stock | A run may plan its orders from stock: dated the day of the run, no manufacturing time, delivered within 8 days and before expiry. Off by default (DEC-03). | Team decision |
 
 ## Recording a confirmed decision
 
@@ -208,3 +209,22 @@ Status: accepted input alternatives verified; implementation approach pending.
 - **Affected implementation:** `backend/app/optim/distances.py`, `backend/app/optim/osrm_distances.py`,
   `backend/app/api/optimize.py`, the Optimization and Results screens, [road-distances.md](road-distances.md).
 - **Confirmation date:** 2026-12-08.
+
+### DEC-14 — Planning from stock, delivery within 8 days
+
+- **Decision ID:** DEC-14
+- **Source:** team decision (proposed in the team group before development; implemented 2026-12-14).
+- **Agreed interpretation:** with the literal rule (DEC-03) no class order can be served: each one is ready
+  16 days after it is placed and expires 8 to 12 days after. As an option per run (`"delivery_days": 8` in
+  `POST /optimize`, a checkbox on the Optimization screen), the orders are planned as if the goods were in
+  stock: each order is dated the day of the run, no manufacturing time counts, so it is ready the next day at
+  08:00, and it must arrive within 8 days of its date and never after the shortest shelf life of its lines
+  (counted from that date). The run stores the window (`PlazoEntregaDias`, migration 0011) and Results shows
+  it. Without the option the literal rule applies, unchanged.
+- **Acceptance example:** BDIADelivery with OR-Tools and `delivery_days` 8 serves the 133 orders with
+  14 trucks, equal to the lower bound ⌈units / 60,000⌉, with no validation errors; the same run without the
+  option reports 0 trucks and 133 `would_expire` orders.
+- **Affected implementation:** `backend/app/optim/runs.py` (`from_stock`), `backend/app/api/optimize.py`,
+  `backend/app/api/schemas.py`, migration `0011_delivery_window`, the Optimization and Results screens and the
+  mock services.
+- **Confirmation date:** 2026-12-14.

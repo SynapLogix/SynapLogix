@@ -25,6 +25,8 @@ import { USE_MOCKS } from '@/services';
 import { useQueryClient } from '@tanstack/react-query';
 
 const ALGORITHMS: Algorithm[] = ['clarke_wright', 'ortools', 'metaheuristic'];
+/** DEC-14: the delivery window of a run planned from stock. */
+const DELIVERY_DAYS = 8;
 
 export function OptimizePage() {
   const { t, f } = useI18n();
@@ -37,6 +39,7 @@ export function OptimizePage() {
   const [algorithm, setAlgorithm] = useState<Algorithm>('metaheuristic');
   const [provider, setProvider] = useState<DistanceProvider>('haversine');
   const [timeLimit, setTimeLimit] = useState(10);
+  const [fromStock, setFromStock] = useState(false);
   const [runId, setLocalRunId] = useState<string | null>(null);
   const run = useRun(runId);
 
@@ -52,6 +55,7 @@ export function OptimizePage() {
       algorithm,
       time_limit_s: timeLimit,
       ...(!USE_MOCKS && { distance_provider: provider }),
+      ...(fromStock && { delivery_days: DELIVERY_DAYS }),
     });
     setLocalRunId(response.run_id);
     setRunId(response.run_id);
@@ -120,6 +124,20 @@ export function OptimizePage() {
                   </Select>
                 </Field>
               )}
+
+              <label className="glass-subtle flex items-start gap-3 rounded-2xl p-5 text-sm">
+                <input
+                  type="checkbox"
+                  className="mt-0.5 size-4 shrink-0"
+                  checked={fromStock}
+                  disabled={running}
+                  onChange={(e) => setFromStock(e.target.checked)}
+                />
+                <span>
+                  <span className="font-medium text-fg">{t('opt.fromStock', { n: DELIVERY_DAYS })}</span>
+                  <span className="block text-xs text-muted">{t('opt.fromStockHint', { n: DELIVERY_DAYS })}</span>
+                </span>
+              </label>
 
               <fieldset className="flex flex-col gap-2" disabled={running}>
                 <legend className="mb-1.5 text-xs font-medium text-muted">{t('opt.algorithm')}</legend>

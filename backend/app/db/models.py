@@ -420,6 +420,10 @@ class Ejecucion(Base):
             " 'approximate_distances')",
             name="CK_Ejecuciones_Mensaje",
         ),
+        CheckConstraint(
+            "PlazoEntregaDias IS NULL OR PlazoEntregaDias BETWEEN 1 AND 30",
+            name="CK_Ejecuciones_PlazoEntrega",
+        ),
         # The runs of a scenario: the cascade when it is deleted, and the check
         # for runs in progress (migration 0009).
         Index("IX_Ejecuciones_Escenario", "IdEscenario", "Estado"),
@@ -446,6 +450,9 @@ class Ejecucion(Base):
     )
     Mensaje: Mapped[str | None] = mapped_column(String(30))
     OrigenDistancias: Mapped[str | None] = mapped_column(UnicodeText)
+    # DEC-14 (migration 0011): planned from stock, dated the day of the run,
+    # delivered within this many days; NULL is the brief's literal date rule.
+    PlazoEntregaDias: Mapped[int | None] = mapped_column(Integer)
     NumCamiones: Mapped[int | None] = mapped_column(Integer)
     KmTotales: Mapped[Decimal | None] = mapped_column(Numeric(12, 1))
     CosteTotal: Mapped[Decimal | None] = mapped_column(Numeric(14, 2))
