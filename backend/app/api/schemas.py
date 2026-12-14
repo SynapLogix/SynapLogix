@@ -100,6 +100,10 @@ class OptimizeRequest(BaseModel):
     algorithm: Algorithm
     time_limit_s: int = Field(ge=1, le=600)
     distance_provider: DistanceProviderName = "haversine"
+    # DEC-14: None keeps the brief's literal date rule. A number plans the
+    # orders from stock: dated the day of the run, no manufacturing time, and
+    # delivered within that many days (never after the products' shelf life).
+    delivery_days: int | None = Field(default=None, ge=1, le=30)
 
 
 Latitude = Annotated[float, Field(ge=-90, le=90)]
@@ -218,6 +222,7 @@ class RunDetail(BaseModel):
     progress: float = Field(ge=0, le=1)
     message: RunMessage | None = None
     distance_source: DistanceSource | None = None
+    delivery_days: int | None = None  # DEC-14; None: the literal date rule
     scenario_name: str
     fleet: FleetSnapshot
     kpis: RunKpis | None

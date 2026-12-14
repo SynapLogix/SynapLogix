@@ -97,6 +97,7 @@ const distanceSourceSchema = z.discriminatedUnion('provider', [
 
 export const runDetailSchema = z.object({
   distance_source: distanceSourceSchema.optional(),
+  delivery_days: z.number().int().positive().nullish().transform((v) => v ?? undefined),
   error: z.string().optional(),
   run: runSchema,
   status: runStatusSchema,

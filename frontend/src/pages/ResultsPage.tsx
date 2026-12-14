@@ -117,6 +117,9 @@ export function ResultsPage() {
         <div className="flex flex-col gap-6">
           <KpiGrid detail={detail} />
           <div className="flex flex-col gap-2">
+            {detail.delivery_days != null && (
+              <Notice tone="info">{t('res.fromStock', { n: detail.delivery_days })}</Notice>
+            )}
             {detail.distance_source && (
               <Notice tone="info">
                 {t('opt.distanceProvider')}: {t(`distance.${detail.distance_source.provider}`)}

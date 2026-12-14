@@ -373,7 +373,15 @@ export const mockApi: Api = {
         infeasible: [],
       };
       running.set(runId, detail);
-      const { orders, order_lines } = dataOf(scenario.scenario_id);
+      const data = dataOf(scenario.scenario_id);
+      const days = request.delivery_days;
+      // DEC-14, as the backend: from stock, dated today with no manufacturing time, delivered within `days`.
+      const orders = days ? data.orders.map((o) => ({ ...o, order_date: run.created_at.slice(0, 10) })) : data.orders;
+      const catalog = days
+        ? products().map((p) => ({ ...p, manufacturing_days: 0, shelf_life_days: Math.min(p.shelf_life_days, days) }))
+        : products();
+      if (days) detail.delivery_days = days;
+      const order_lines = data.order_lines;
       runSolver(
         {
           run_id: runId,
@@ -386,7 +394,7 @@ export const mockApi: Api = {
           not_before: run.created_at,
           fuel_price_eur_l: DEMO_FUEL.diesel_eur_l,
           fuel_price_status: DEMO_FUEL.status,
-          products: products(),
+          products: catalog,
           destinations: destinations(),
           fleet,
         },

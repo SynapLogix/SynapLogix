@@ -177,6 +177,7 @@ def optimize(
         LimiteTiempoS=request.time_limit_s,
         Estado="queued",
         FechaCreacion=now_mataro(),
+        PlazoEntregaDias=request.delivery_days,
     )
     session.add(row)
     session.commit()
@@ -286,6 +287,8 @@ def get_result(run_id: str, session: SessionDep) -> RunDetail:
         detail.distance_source = _distance_source_adapter.validate_json(
             row.OrigenDistancias
         )
+    if row.PlazoEntregaDias is not None:
+        detail.delivery_days = row.PlazoEntregaDias
     if row.Mensaje:
         detail.message = cast(RunMessage, row.Mensaje)
     if row.Error:

@@ -88,6 +88,8 @@ export type DistanceSource =
 
 export interface OptimizeRequest {
   distance_provider?: DistanceProvider;
+  /** DEC-14: plan from stock, dated today and delivered within this many days. Omitted: the literal date rule. */
+  delivery_days?: number;
   scenario_id: string;
   fleet_id: string;
   algorithm: Algorithm;
@@ -166,6 +168,8 @@ export interface RouteDetail extends Route {
 /** GET /results/{run_id}. While running, only status, progress and run are filled. */
 export interface RunDetail {
   distance_source?: DistanceSource;
+  /** DEC-14: the run was planned from stock with this delivery window; absent: the literal date rule. */
+  delivery_days?: number;
   error?: string;
   run: Run;
   status: RunStatus;

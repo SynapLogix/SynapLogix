@@ -242,6 +242,10 @@ export const es = {
   'opt.form': 'Nueva optimización',
   'opt.scenario': 'Escenario',
   'opt.distanceProvider': 'Proveedor de distancias',
+  'opt.fromStock': 'Pedidos en stock, entrega en {n} días como máximo',
+  'opt.fromStockHint':
+    'Fecha los pedidos hoy, sin tiempo de fabricación, y exige entregarlos en {n} días como máximo y antes de caducar (DEC-14). Desactivado: la regla de fechas literal del enunciado.',
+  'res.fromStock': 'Planificado desde stock: pedidos fechados el día de la ejecución y entrega en {n} días como máximo (DEC-14).',
   'distance.haversine': 'Haversine (estimación)',
   'distance.osrm': 'OSRM por carretera (perfil de automóvil)',
   'distance.fixed_matrix': 'Matriz fija',

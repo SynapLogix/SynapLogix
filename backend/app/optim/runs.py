@@ -23,6 +23,12 @@ keeps that price, so its results do not change when the price does. Its sales
 are those of the orders it serves (quantity x sale price of each line), its
 profit the sales minus the diesel, and its lost sales those of the orders no
 truck can serve.
+
+From stock (DEC-14): a run may ask for `delivery_days`. Its orders are then
+planned as if the goods were already made: each order is dated the day of the
+run, no manufacturing time counts, and it must arrive within `delivery_days`
+days and never after its products' shelf life. Without it, the brief's literal
+date rule applies (DEC-03).
 """
 
 from __future__ import annotations
@@ -34,7 +40,7 @@ import time
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass, field
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from decimal import Decimal
 from functools import partial
 from typing import TypeVar
@@ -207,6 +213,36 @@ def load_problem(
         not_before,
         consumption,
         fuel_price,
+    )
+
+
+def from_stock(problem: Problem, today: date, delivery_days: int) -> Problem:
+    """
+    DEC-14: the same orders, planned from stock. Each order is dated `today`;
+    each product keeps its sale price, takes no manufacturing time, and its
+    shelf life counts at most `delivery_days` days. With the core's rules
+    (DEC-03) an order is then ready on today + 1 at 08:00 and must arrive by
+    23:59 on today + min(delivery_days, shortest shelf life of its lines).
+    """
+    products = {
+        pid: Product(
+            p.id, p.name, p.sale_price, 0, min(p.shelf_life_days, delivery_days)
+        )
+        for pid, p in problem.products.items()
+    }
+    orders = [
+        Order(o.id, today, o.customer, o.destination, o.lines)
+        for o in problem.orders
+    ]
+    return Problem(
+        orders,
+        products,
+        problem.destinations,
+        problem.fleet,
+        problem.seed,
+        problem.not_before,
+        problem.fuel_l_per_100km,
+        problem.fuel_price,
     )
 
 
@@ -469,6 +505,10 @@ def execute(
                 price.diesel,
                 run.FechaCreacion,
             )
+            if run.PlazoEntregaDias is not None:
+                problem = from_stock(
+                    problem, run.FechaCreacion.date(), run.PlazoEntregaDias
+                )
             # ends the read transaction: no connection is held while solving
             session.commit()
             provider: DistanceProvider | None = None

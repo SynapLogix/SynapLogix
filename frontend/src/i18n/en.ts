@@ -240,6 +240,10 @@ export const en: Record<MessageKey, string> = {
   'opt.form': 'New optimization',
   'opt.scenario': 'Scenario',
   'opt.distanceProvider': 'Distance provider',
+  'opt.fromStock': 'Orders in stock, delivered within {n} days',
+  'opt.fromStockHint':
+    'Dates the orders today, with no manufacturing time, and requires delivery within {n} days and before expiry (DEC-14). Off: the brief’s literal date rule.',
+  'res.fromStock': 'Planned from stock: orders dated the day of the run and delivered within {n} days (DEC-14).',
   'distance.haversine': 'Haversine (estimate)',
   'distance.osrm': 'OSRM road distances (car profile)',
   'distance.fixed_matrix': 'Fixed matrix',
